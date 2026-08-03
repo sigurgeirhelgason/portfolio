@@ -1,0 +1,15 @@
+{% load static %}
+<div class="hhg-profile">
+  {% if owner.photo and owner.photo.name != 'default-profile.png' %}
+    <img src="{{ owner.photo.url }}" alt="{{ owner.name }}" class="hhg-profile-photo" />
+  {% else %}
+    <img src="{% static 'img/sigurgeir.jpg' %}" alt="{{ owner.name }}" class="hhg-profile-photo" />
+  {% endif %}
+
+  <div class="hhg-profile-text">
+    {{ owner.about_info|linebreaksbr }}
+    {% if owner.home_info %}
+      <div class="hhg-profile-location">{{ owner.home_info }}</div>
+    {% endif %}
+  </div>
+</div>

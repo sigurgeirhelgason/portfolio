@@ -1,0 +1,11 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Marvin the Paranoid Android — head only, matches the easter egg in base.html -->
+  <!-- big spherical head, flat white with outline -->
+  <circle cx="50" cy="50" r="44" fill="#f7f8f9" stroke="#2b3038" stroke-width="5"/>
+  <!-- brow seam arching up in the middle — sad, not angry -->
+  <path d="M9 56 Q30 45 50 43 Q70 45 91 56"
+        fill="none" stroke="#2b3038" stroke-width="5" stroke-linecap="round"/>
+  <!-- green wedge eyes hanging below the brow, drooping outward -->
+  <polygon points="27,50 43,46 33,59" fill="#9fc636" stroke="#2b3038" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="73,50 57,46 67,59" fill="#9fc636" stroke="#2b3038" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

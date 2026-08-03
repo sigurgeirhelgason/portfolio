@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — {{ owner.name }}</title>
+  <link rel="icon" href="{% static 'favicon.ico' %}" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}" />
+  <link rel="stylesheet" href="{% static 'css/hhgttg.css' %}" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SCREEN: MAIN MENU
+       ============================================================ -->
+  <div id="screen-main" class="hhg-screen is-active">
+
+    <div class="hhg-main-top">
+      <div class="hhg-owner-info">
+        <div class="hhg-owner-name">{{ owner.name }}</div>
+        <div class="hhg-owner-title">{{ owner.title }}</div>
+      </div>
+
+      <nav class="hhg-menu">
+        <button class="hhg-menu-bar" data-section="about">
+          <div class="hhg-bar-fill c-purple"><span class="hhg-bar-label">About</span></div>
+        </button>
+        <button class="hhg-menu-bar" data-section="skills">
+          <div class="hhg-bar-fill c-blue"><span class="hhg-bar-label">Skills</span></div>
+        </button>
+        <button class="hhg-menu-bar" data-section="experience">
+          <div class="hhg-bar-fill c-green"><span class="hhg-bar-label">Experience</span></div>
+        </button>
+        <button class="hhg-menu-bar" data-section="education">
+          <div class="hhg-bar-fill c-orange"><span class="hhg-bar-label">Education</span></div>
+        </button>
+        <button class="hhg-menu-bar" data-section="projects">
+          <div class="hhg-bar-fill c-pink"><span class="hhg-bar-label">Projects</span></div>
+        </button>
+        <button class="hhg-menu-bar" data-section="contact">
+          <div class="hhg-bar-fill c-red"><span class="hhg-bar-label">Contact</span></div>
+        </button>
+      </nav>
+    </div>
+
+  </div><!-- /screen-main -->
+
+
+  <!-- ============================================================
+       SCREEN: ABOUT
+       ============================================================ -->
+  <div id="screen-about" class="hhg-screen">
+    <div class="hhg-about-bg"></div>
+    <div class="hhg-screen-header">
+      <div class="hhg-header-bar c-purple" data-back>
+        <button class="hhg-back-btn" data-back>&#9664;</button>
+        <span class="hhg-header-title">About</span>
+        <span class="hhg-header-dot"></span>
+      </div>
+    </div>
+    <div class="hhg-screen-inner">
+      <div class="hhg-content">
+        {% include 'profile.html' %}
+      </div>
+    </div>
+  </div><!-- /screen-about -->
+
+
+  <!-- ============================================================
+       SCREEN: SKILLS
+       ============================================================ -->
+  <div id="screen-skills" class="hhg-screen">
+    <div class="hhg-screen-header">
+      <div class="hhg-header-bar c-blue" data-back>
+        <button class="hhg-back-btn" data-back>&#9664;</button>
+        <span class="hhg-header-title">Skills</span>
+        <span class="hhg-header-dot"></span>
+      </div>
+    </div>
+    <div class="hhg-screen-inner">
+      <div class="hhg-content">
+        {% include 'skills.html' %}
+      </div>
+    </div>
+  </div><!-- /screen-skills -->
+
+
+  <!-- ============================================================
+       SCREEN: EXPERIENCE
+       ============================================================ -->
+  <div id="screen-experience" class="hhg-screen">
+    <div class="hhg-screen-header">
+      <div class="hhg-header-bar c-green" data-back>
+        <button class="hhg-back-btn" data-back>&#9664;</button>
+        <span class="hhg-header-title">Experience</span>
+        <span class="hhg-header-dot"></span>
+      </div>
+    </div>
+    <div class="hhg-screen-inner">
+      <div class="hhg-content">
+        {% include 'experience.html' %}
+      </div>
+    </div>
+  </div><!-- /screen-experience -->
+
+
+  <!-- ============================================================
+       SCREEN: EDUCATION
+       ============================================================ -->
+  <div id="screen-education" class="hhg-screen hhg-screen-education">
+    <div class="hhg-screen-header">
+      <div class="hhg-header-bar c-orange" data-back>
+        <button class="hhg-back-btn" data-back>&#9664;</button>
+        <span class="hhg-header-title">Education</span>
+        <span class="hhg-header-dot"></span>
+      </div>
+    </div>
+    <div class="hhg-screen-inner">
+      <div class="hhg-content">
+        {% include 'education.html' %}
+      </div>
+    </div>
+  </div><!-- /screen-education -->
+
+
+  <!-- ============================================================
+       SCREEN: PROJECTS
+       ============================================================ -->
+  <div id="screen-projects" class="hhg-screen">
+    <div class="hhg-screen-header">
+      <div class="hhg-header-bar c-pink" data-back>
+        <button class="hhg-back-btn" data-back>&#9664;</button>
+        <span class="hhg-header-title">Projects</span>
+        <span class="hhg-header-dot"></span>
+      </div>
+    </div>
+    <div class="hhg-screen-inner">
+      <div class="hhg-content">
+        {% include 'projects.html' %}
+      </div>
+    </div>
+  </div><!-- /screen-projects -->
+
+
+  <!-- ============================================================
+       SCREEN: CONTACT
+       ============================================================ -->
+  <div id="screen-contact" class="hhg-screen">
+    <div class="hhg-screen-header">
+      <div class="hhg-header-bar c-red" data-back>
+        <button class="hhg-back-btn" data-back>&#9664;</button>
+        <span class="hhg-header-title">Contact</span>
+        <span class="hhg-header-dot"></span>
+      </div>
+    </div>
+    <div class="hhg-screen-inner">
+      <div class="hhg-content">
+        {% include 'contacts.html' %}
+      </div>
+    </div>
+  </div><!-- /screen-contact -->
+
+
+  <!-- ============================================================
+       PERSISTENT FOOTER — always visible across all screens
+       ============================================================ -->
+  <div class="hhg-footer">
+    <div class="hhg-improbability">
+      <span class="hhg-drive-dot"></span>
+      <span class="hhg-drive-label">Improbability Drive</span>
+    </div>
+  </div>
+
+  <!-- Marvin easter egg — toggled by clicking the Improbability Drive -->
+  <div class="hhg-marvin" id="hhg-marvin" hidden>
+    <div class="hhg-marvin-head">
+      <svg class="hhg-marvin-face" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- shoulder pads -->
+        <ellipse cx="26" cy="108" rx="14" ry="12" fill="#f7f8f9" stroke="#2b3038" stroke-width="2.5"/>
+        <ellipse cx="94" cy="108" rx="14" ry="12" fill="#f7f8f9" stroke="#2b3038" stroke-width="2.5"/>
+        <!-- torso -->
+        <path d="M32 120 C33 102 44 94 60 94 C76 94 87 102 88 120 Z"
+              fill="#f7f8f9" stroke="#2b3038" stroke-width="2.5"/>
+        <!-- black chest band -->
+        <path d="M35 106 L85 106 L87 116 L33 116 Z" fill="#2b3038"/>
+        <!-- big spherical head, flat white with outline -->
+        <circle cx="60" cy="52" r="44" fill="#f7f8f9" stroke="#2b3038" stroke-width="2.5"/>
+        <!-- brow seam arching up in the middle — sad, not angry -->
+        <path d="M19 58 Q40 47 60 45 Q80 47 101 58"
+              fill="none" stroke="#2b3038" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- green wedge eyes hanging below the brow, drooping outward -->
+        <polygon points="37,52 53,48 43,61" fill="#9fc636" stroke="#2b3038" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="83,52 67,48 77,61" fill="#9fc636" stroke="#2b3038" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      <div class="hhg-marvin-name">Marvin · Paranoid Android</div>
+      <button class="hhg-marvin-close" aria-label="Close">&times;</button>
+    </div>
+    <p>Oh. So you clicked on the Improbability Drive link. And expected something amazing
+       to happen? Well, it didn't. You only got me. I have a brain the size of a planet,
+       and here I am, being used to tell you about the design of a random portfolio site.
+       Great.</p>
+    <p>If you must know: this page is designed to look like the DVD menu of
+       <em>The Hitchhiker's Guide to the Galaxy</em> — the coloured bars, the numbered
+       scene rows, the alarming quantity of yellow. The look comes from the Guide
+       animations Shynola made for the 2005 film, which became a DVD menu, which has now
+       become somebody's CV. Life. Don't talk to me about life.</p>
+    <p>Anyway. Press Escape, or the &times;, to make me go away. Everyone does.</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="{% static 'js/hhgttg.js' %}"></script>
+</body>
+</html>

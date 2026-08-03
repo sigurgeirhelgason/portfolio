@@ -1,0 +1,12 @@
+{% extends "admin/index.html" %}
+{% load unfold %}
+
+{% block content %}
+    <form method="post" action="{% url 'export_static' %}" class="mb-8">
+        {% csrf_token %}
+        {% component "unfold/components/button.html" with submit=1 %}
+            Export static site
+        {% endcomponent %}
+    </form>
+    {{ block.super }}
+{% endblock %}

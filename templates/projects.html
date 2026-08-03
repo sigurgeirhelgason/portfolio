@@ -1,0 +1,29 @@
+<div class="hhg-scene-list">
+  {% for project in projects %}
+    {% cycle 'c-pink' 'c-purple' 'c-green' 'c-orange' 'c-blue' 'c-red' as bar_color silent %}
+    {% if forloop.counter0|divisibleby:2 %}<div class="hhg-scene-pair">{% endif %}
+    <div class="hhg-scene {% if forloop.counter|divisibleby:2 %}hhg-scene--even{% else %}hhg-scene--odd{% endif %}">
+      <div class="hhg-scene-row {{ bar_color }}">
+        <div class="hhg-scene-num">{{ forloop.counter }}</div>
+        {% if project.link %}
+          <a href="{{ project.link }}" target="_blank" class="hhg-scene-title">{{ project.title }}</a>
+        {% else %}
+          <div class="hhg-scene-title">{{ project.title }}</div>
+        {% endif %}
+      </div>
+      <div class="hhg-scene-media">
+        {% if project.image %}
+          <img src="{{ project.image.url }}" alt="{{ project.title }}" class="hhg-scene-img" />
+        {% endif %}
+        {% if project.info %}
+          <div class="hhg-scene-box">
+            <p class="hhg-scene-info">{{ project.info }}</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    {% if forloop.counter|divisibleby:2 or forloop.last %}</div>{% endif %}
+  {% empty %}
+    <p style="font-family:Arial;color:#555;padding:20px 50px;">No projects yet — add some in the admin.</p>
+  {% endfor %}
+</div>

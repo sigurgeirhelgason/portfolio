@@ -1,0 +1,13 @@
+{% for skill_set in skill_sets %}
+  <div class="hhg-skillset-title" data-skillset="{{ skill_set.title }}">{{ skill_set.title }}</div>
+  {% for skill in skills %}
+    {% if skill.skill_set_id == skill_set.id %}
+      <div class="hhg-skill-row">
+        <div class="hhg-skill-bar" data-skillset="{{ skill_set.title }}" style="width: max({{ skill.procents }}%, 120px);">
+          <span class="hhg-skill-name">{{ skill.title }}</span>
+          <span class="hhg-skill-pct">{{ skill.procents }}%</span>
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+{% endfor %}

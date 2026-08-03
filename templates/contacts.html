@@ -1,0 +1,19 @@
+{% for link in links %}
+  {% if link.type == "LI" %}
+    <a href="{{ link.info }}" target="_blank" class="hhg-contact-bar">
+  {% elif link.type == "EM" %}
+    <a href="mailto:{{ link.info }}" class="hhg-contact-bar">
+  {% elif link.type == "PH" %}
+    <a href="tel:{{ link.info }}" class="hhg-contact-bar">
+  {% else %}
+    <div class="hhg-contact-bar">
+  {% endif %}
+    <span class="hhg-contact-label">{{ link.title }}</span>
+    <span class="hhg-contact-value">{{ link.info }}</span>
+    <span class="hhg-contact-cdot"></span>
+  {% if link.type == "TE" %}
+    </div>
+  {% else %}
+    </a>
+  {% endif %}
+{% endfor %}

@@ -1,0 +1,25 @@
+<div class="hhg-scene-list">
+  {% for exp in experience %}
+    {% cycle 'c-green' 'c-orange' 'c-blue' 'c-pink' 'c-purple' 'c-red' as bar_color silent %}
+    {% if forloop.counter0|divisibleby:2 %}<div class="hhg-scene-pair">{% endif %}
+    <div class="hhg-scene {% if forloop.counter|divisibleby:2 %}hhg-scene--even{% else %}hhg-scene--odd{% endif %}">
+      <div class="hhg-scene-row {{ bar_color }}">
+        <div class="hhg-scene-num">{{ forloop.counter }}</div>
+        <div class="hhg-scene-title">{{ exp.job_title }}</div>
+      </div>
+      <div class="hhg-scene-media">
+        {% if exp.image %}
+          <img src="{{ exp.image.url }}" alt="{{ exp.company_name }}" class="hhg-scene-img" />
+        {% endif %}
+        <div class="hhg-scene-box">
+          <div class="hhg-scene-company">{{ exp.company_name }}</div>
+          <div class="hhg-scene-years">
+            {{ exp.starting_year }} — {% if exp.ending_year %}{{ exp.ending_year }}{% else %}Present{% endif %}
+          </div>
+          <p class="hhg-scene-info">{{ exp.info }}</p>
+        </div>
+      </div>
+    </div>
+    {% if forloop.counter|divisibleby:2 or forloop.last %}</div>{% endif %}
+  {% endfor %}
+</div>
